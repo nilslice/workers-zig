@@ -102,6 +102,8 @@ Create a `wrangler.toml`:
 ```toml
 name = "my-worker"
 main = "zig-out/bin/entry.js"
+compatibility_date = "2025-09-15"
+compatibility_flags = ["nodejs_compat"]
 
 [build]
 command = "zig build -Doptimize=ReleaseSmall"
@@ -593,6 +595,7 @@ workers-zig/
 - **Zig 0.17.0** or later (developed against the latest stable release, 0.17.1)
 - **Wrangler** for local development and deployment
 - Workers runtime with **JSPI support** (standard on Cloudflare Workers)
+- `nodejs_compat` and a compatibility date of `2025-09-15` or later, so the WASI shim can use `node:fs`
 
 ## License
 

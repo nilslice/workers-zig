@@ -25,7 +25,7 @@ Built on [JSPI](https://v8.dev/blog/jspi) (JavaScript Promise Integration), `wor
 
 ### Prerequisites
 
-- [Zig 0.16+](https://ziglang.org/download/)
+- [Zig 0.17+](https://ziglang.org/download/) (0.17.1 is the latest stable release)
 - [Wrangler](https://developers.cloudflare.com/workers/wrangler/) (for local dev and deployment)
 
 ### 1. Create your project
@@ -48,7 +48,7 @@ Or manually add it to your `build.zig.zon`:
     .name = .my_worker,
     .version = "0.1.0",
     .fingerprint = 0xYOUR_FINGERPRINT,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .@"workers-zig" = .{
             .url = "https://github.com/nilslice/workers-zig/archive/refs/heads/main.tar.gz",
@@ -590,7 +590,7 @@ workers-zig/
 
 ## Requirements
 
-- **Zig 0.16.0** or later
+- **Zig 0.17.0** or later (developed against the latest stable release, 0.17.1)
 - **Wrangler** for local development and deployment
 - Workers runtime with **JSPI support** (standard on Cloudflare Workers)
 

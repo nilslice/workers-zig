@@ -348,17 +348,18 @@ fn callWorkflowRun(comptime WF: type, instance: *WF, event: *workers.Workflow.Ev
 }
 
 comptime {
-    // Scan user module declarations for Durable Object and Workflow classes.
-    for (@typeInfo(user).@"struct".decls) |decl| {
-        if (@TypeOf(@field(user, decl.name)) == type) {
-            const T = @field(user, decl.name);
+    // Scan public user-module declarations for Durable Object and Workflow
+    // classes. Zig 0.17 exposes those names as `decl_names` (pub only).
+    for (@typeInfo(user).@"struct".decl_names) |decl_name| {
+        if (@TypeOf(@field(user, decl_name)) == type) {
+            const T = @field(user, decl_name);
 
             // -- Durable Object detection --
             if (isDurableObjectClass(T)) {
                 const class_name = if (@hasDecl(T, "override_do_classname"))
                     T.override_do_classname
                 else
-                    decl.name;
+                    decl_name;
 
                 @export(makeDOFetchFn(T), .{ .name = "do_" ++ class_name ++ "_fetch" });
 
@@ -372,7 +373,7 @@ comptime {
                 const class_name = if (@hasDecl(T, "override_workflow_classname"))
                     T.override_workflow_classname
                 else
-                    decl.name;
+                    decl_name;
 
                 @export(makeWorkflowRunFn(T), .{ .name = "wf_" ++ class_name ++ "_run" });
             }

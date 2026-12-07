@@ -142,15 +142,15 @@ pub fn serializeParams(args: anytype, allocator: std.mem.Allocator) ![]const u8 
         @compileError("D1 params must be a tuple, e.g. .{ \"alice\", 30 }");
     }
 
-    const fields = info.@"struct".fields;
-    if (fields.len == 0) return "[]";
+    const field_names = info.@"struct".field_names;
+    if (field_names.len == 0) return "[]";
 
     var w = std.Io.Writer.Allocating.init(allocator);
     try w.writer.writeAll(&.{'['});
 
-    inline for (fields, 0..) |field, i| {
+    inline for (field_names, 0..) |field_name, i| {
         if (i > 0) try w.writer.writeAll(&.{','});
-        const val = @field(args, field.name);
+        const val = @field(args, field_name);
         try writeJsonValue(&w.writer, val);
     }
 

@@ -159,7 +159,7 @@ pub fn build(b: *std.Build) void {
 // ---------------------------------------------------------------------------
 pub const WorkerOptions = struct {
     name: []const u8 = "worker",
-    optimize: std.builtin.OptimizeMode = .ReleaseSmall,
+    optimize: std.lang.Optimize = .ReleaseSmall,
 };
 
 /// Add a Cloudflare Worker compilation target to your build graph.

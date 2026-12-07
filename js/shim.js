@@ -22,6 +22,10 @@ import { Duplex as _NodeDuplex } from "node:stream";
 // ---------------------------------------------------------------------------
 const _h = new Map();
 let _n = 1;
+function putHeader(headers, name, value) {
+  if (name.toLowerCase() === "set-cookie") headers.append(name, value);
+  else headers.set(name, value);
+}
 function store(o) { const id = _n++; _h.set(id, o); return id; }
 function get(id)  { return _h.get(id); }
 function drop(id) { _h.delete(id); }
@@ -149,7 +153,7 @@ const env_imports = {
   // -- Response --------------------------------------------------------------
   response_new()                       { return store({ status: 200, headers: new Headers(), body: null }); },
   response_set_status(h, s)            { get(h).status = s; },
-  response_set_header(h, np, nl, vp, vl) { get(h).headers.set(readStr(np, nl), readStr(vp, vl)); },
+  response_set_header(h, np, nl, vp, vl) { putHeader(get(h).headers, readStr(np, nl), readStr(vp, vl)); },
   response_set_body(h, ptr, len)       { get(h).body = new Uint8Array(mem().buffer.slice(ptr, ptr + len)); },
   response_redirect(up, ul, status) {
     const url = readStr(up, ul);
@@ -558,7 +562,7 @@ const env_imports = {
     return h;
   },
   response_stream_set_header(h, np, nl, vp, vl) {
-    get(h).headers.set(readStr(np, nl), readStr(vp, vl));
+    putHeader(get(h).headers, readStr(np, nl), readStr(vp, vl));
   },
   // JSPI-suspending: flushes chunk to client.
   response_stream_write: susp(async (h, ptr, len) => {
